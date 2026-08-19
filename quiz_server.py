@@ -625,6 +625,18 @@ def generate_quiz_html():
                 method: 'POST',
                 headers: {{ 'Content-Type': 'application/json' }},
                 body: JSON.stringify(data)
+            }}).then(response => response.json()).then(result => {{
+                if (result.status === 'duplicate') {{
+                    document.getElementById('quizScreen').style.display = 'none';
+                    document.getElementById('resultScreen').style.display = 'block';
+                    document.getElementById('participantDisplay').textContent = name;
+                    document.getElementById('resultScore').textContent = '0/13';
+                    document.getElementById('resultLabel').textContent = 'tentativas restantes';
+                    const msgEl = document.getElementById('resultMessage');
+                    msgEl.className = 'result-message result-poor';
+                    msgEl.textContent = 'Voce ja respondeu este quiz! Cada pessoa so pode responder uma vez. 🔒';
+                    document.getElementById('reviewSection').innerHTML = '';
+                }}
             }}).catch(err => console.log('Save error:', err));
 
             // Show result
@@ -1253,12 +1265,20 @@ class QuizHandler(http.server.BaseHTTPRequestHandler):
 
             results = load_results()
             
-            # Check if participant already submitted (update if so)
+            # Check if participant already submitted
             existing_idx = None
             for i, r in enumerate(results):
                 if r.get('name', '').strip().lower() == data.get('name', '').strip().lower():
                     existing_idx = i
                     break
+
+            if existing_idx is not None:
+                # Block duplicate submission
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json')
+                self.end_headers()
+                self.wfile.write(json.dumps({'status': 'duplicate', 'message': 'Voce ja respondeu este quiz. Apenas uma tentativa por pessoa!'}).encode('utf-8'))
+                return
 
             entry = {
                 'name': data.get('name', ''),
@@ -1268,12 +1288,7 @@ class QuizHandler(http.server.BaseHTTPRequestHandler):
                 'timestamp': data.get('timestamp', '')
             }
 
-            if existing_idx is not None:
-                # Update only if new score is higher
-                if data.get('score', 0) > results[existing_idx].get('score', 0):
-                    results[existing_idx] = entry
-            else:
-                results.append(entry)
+            results.append(entry)
 
             save_results(results)
 
