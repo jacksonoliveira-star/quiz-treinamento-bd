@@ -1,0 +1,9 @@
+preDeploy: "echo 'Deploying Quiz Treinamento BD Keeta...'"
+services:
+  - type: web
+    name: quiz-treinamento-bd-keeta
+    runtime: python
+    startCommand: python quiz_server.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9

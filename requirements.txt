@@ -1,0 +1,3 @@
+# Dependências do Quiz Treinamento BD
+# O servidor usa apenas bibliotecas padrão do Python, sem dependências externas
+# Este arquivo é necessário para o Render detectar que é um projeto Python
