@@ -14,7 +14,10 @@ import sys
 from urllib.parse import urlparse
 
 PORT = int(os.environ.get('PORT', 8080))
-RESULTS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "quiz_results.json")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+RESULTS_FILE = os.path.join(BASE_DIR, "quiz_results.json")
+KEETA_LOGO = os.path.join(BASE_DIR, "keeta_logo.png")
+ATLAS_LOGO = os.path.join(BASE_DIR, "atlas_logo.png")
 
 QUESTIONS = [
     {
@@ -1175,7 +1178,7 @@ class QuizHandler(http.server.BaseHTTPRequestHandler):
 
         elif path == '/keeta_logo.png':
             try:
-                with open('keeta_logo.png', 'rb') as f:
+                with open(KEETA_LOGO, 'rb') as f:
                     logo_data = f.read()
                 self.send_response(200)
                 self.send_header('Content-Type', 'image/png')
@@ -1190,7 +1193,7 @@ class QuizHandler(http.server.BaseHTTPRequestHandler):
 
         elif path == '/atlas_logo.png':
             try:
-                with open('atlas_logo.png', 'rb') as f:
+                with open(ATLAS_LOGO, 'rb') as f:
                     logo_data = f.read()
                 self.send_response(200)
                 self.send_header('Content-Type', 'image/png')
