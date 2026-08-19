@@ -129,6 +129,26 @@ QUESTIONS = [
             "1,69%"
         ],
         "correct": 1
+    },
+    {
+        "question": "Quais são as porcentagens de contrato Keeta?",
+        "options": [
+            "10% | 12% | 15%",
+            "13% | 16% | 18%",
+            "12% | 14% | 17%",
+            "11% | 13% | 16%"
+        ],
+        "correct": 1
+    },
+    {
+        "question": "Qual é a taxa que praticamos em must have?",
+        "options": [
+            "10%",
+            "13%",
+            "15%",
+            "16%"
+        ],
+        "correct": 1
     }
 ]
 
@@ -492,7 +512,7 @@ def generate_quiz_html():
             <div class="logos" style="margin-bottom: 20px;"><img src="/keeta_logo.png" alt="Keeta"><img src="/atlas_logo.png" alt="Atlas Log"></div>
             <h2 style="font-size: 22px; color: #333333;">Resultado</h2>
             <div id="participantDisplay" style="font-size: 16px; color: #666666; margin-top: 8px;"></div>
-            <div class="result-score" id="resultScore">0/11</div>
+            <div class="result-score" id="resultScore">0/13</div>
             <div class="result-label" id="resultLabel">acertos</div>
             <div id="resultMessage"></div>
             <div class="review-section" id="reviewSection"></div>
@@ -611,7 +631,7 @@ def generate_quiz_html():
             document.getElementById('quizScreen').style.display = 'none';
             document.getElementById('resultScreen').style.display = 'block';
             document.getElementById('participantDisplay').textContent = name;
-            document.getElementById('resultScore').textContent = score + '/11';
+            document.getElementById('resultScore').textContent = score + '/13';
             
             const pct = (score / questions.length) * 100;
             let msgClass = 'result-poor';
@@ -893,7 +913,7 @@ def generate_results_html():
                 <div class="stat-label">Participantes</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number">{max((r.get('score', 0) for r in results), default=0)}/11</div>
+                <div class="stat-number">{max((r.get('score', 0) for r in results), default=0)}/13</div>
                 <div class="stat-label">Melhor Nota</div>
             </div>
             <div class="stat-card">
@@ -1243,7 +1263,7 @@ class QuizHandler(http.server.BaseHTTPRequestHandler):
             entry = {
                 'name': data.get('name', ''),
                 'score': data.get('score', 0),
-                'total': data.get('total', 11),
+                'total': data.get('total', 13),
                 'answers': data.get('answers', []),
                 'timestamp': data.get('timestamp', '')
             }
